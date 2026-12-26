@@ -52,9 +52,11 @@ fn half(even: u8) -> u8 {
 | 环境变量 | 无 |
 | 数据卷 | 不需要，程序不写文件 |
 
-### 1. 登录 GHCR（仅私有包需要）
+### 1. 关于 GHCR 登录（当前不需要）
 
-GitHub 新建的包默认是 **private**。如果本仓库的 package 仍是私有，需要先登录；在 package 设置里改成 public 之后，下面的 `docker pull` 就可以匿名执行。
+`ghcr.io/preview-1/rattle-practice` 目前是 **public** 包，`docker pull` 和 `docker run` 都能匿名执行，不需要登录。
+
+只有在下面两种情况才需要登录：fork 后用自己的账号重新推送（GitHub 新建的包默认是 **private**），或者把这个包的可见性改回 private。
 
 ```bash
 # 用户名填 GitHub 用户名，密码填一个带 read:packages 权限的 PAT
